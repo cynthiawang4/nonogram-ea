@@ -1,9 +1,10 @@
 import random
+import numpy as np
 """
 Mutation function, assuming our representation is a 2d grid of zeros and ones can be changed later
 """
 
-def mutate(grid: list[list], mutation_rate: float) -> list[list]:
+def mutate(grid: np.ndarray, mutation_rate: float) -> list[list]:
     """
     Mutates an individual by flipping the cell from 0 to 1 or 1 to 0, depending on the mutation rate
     Params: 
@@ -18,7 +19,9 @@ def mutate(grid: list[list], mutation_rate: float) -> list[list]:
     if (mutation_rate > random.random()):
         return grid
     
-    cell_to_mutate = (random.randint(0, len(grid)), random.randint(0, len(grid)))
+    length, width = grid.shape()
+
+    cell_to_mutate = (random.randint(0, length), random.randint(0, width))
 
     if (grid[cell_to_mutate[0]][cell_to_mutate[1]] == 1):
         grid[cell_to_mutate[0]][cell_to_mutate[1]] = 0
