@@ -271,7 +271,7 @@ def mutate(grid: numpy.ndarray, mutation_rate: float) -> list[list]:
 
     # roll a random number, if greater than mutation rate, mutation does not occur
     #I thought its supposed to not occur when mutation rate isn't greater?
-    if (mutation_rate < random.random()):
+    if (mutation_rate > random.random()):
         return grid
     
 
