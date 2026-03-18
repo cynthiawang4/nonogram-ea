@@ -589,6 +589,10 @@ def main():
         if current_best_fitness < best_fitness:
             best_fitness = current_best_fitness
             best_individual = population[current_best_index].copy()
+        print("—" * 40)
+        print("CURRENT BEST INDIVIDUAL")
+        visualize(row_clues, col_clues, individual=best_individual, grid_size=GRID_SIZE)
+        print("—" * 40)
 
     # Print EA solution
     print("—" * 40)
