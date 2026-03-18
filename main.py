@@ -425,18 +425,14 @@ def main():
     k = random.randint(3,5)
 
     population_size = 10      # mu
-    offspring_size = 10       # lambda
-    max_generations = 100 #we can change this later
+    offspring_size = 10      # lambda
+    max_generations = 1000 #we can change this later
     tournament_size = k
     mutation_rate = random.uniform(0.05, 0.035) #this one uh i kinda forgor i just googled it and it recommended between 0.05-0.35
 
     # generate a random nonogram to be the target solution
     solution, row_clues, col_clues = generate_nonogram(GRID_SIZE)
 
-    print("—" * 40)
-    print("TARGET SOLUTION")
-    print("—" * 40)
-    visualize(row_clues, col_clues, individual=solution, grid_size=GRID_SIZE)
 
     # initialize a population
     population = representation(population_size=10, grid_size=GRID_SIZE)
@@ -509,9 +505,9 @@ def main():
         ]
 
         #shourvivour calculations
-        population, population_fitness = plus_selection(
-            population=population,
-            population_fitness=population_fitness,
+        population, population_fitness = comma_selection(
+            #population=population,
+            #population_fitness=population_fitness,
             offspring=offspring,
             offspring_fitness=offspring_fitness,
             mu=population_size
@@ -523,6 +519,10 @@ def main():
         if current_best_fitness < best_fitness:
             best_fitness = current_best_fitness
             best_individual = population[current_best_index].copy()
+        print("—" * 40)
+        print("CURRENT BEST INDIVIDUAL")
+        visualize(row_clues, col_clues, individual=best_individual, grid_size=GRID_SIZE)
+        print("—" * 40)
 
     print("—" * 40)
     print("BEST INDIVIDUAL FOUND")
@@ -531,6 +531,10 @@ def main():
     print("—" * 40)
     print(f"mutation rate: {mutation_rate}")
     visualize(row_clues, col_clues, individual=best_individual, grid_size=GRID_SIZE)
+    print("—" * 40)
+    print("TARGET SOLUTION")
+    print("—" * 40)
+    visualize(row_clues, col_clues, individual=solution, grid_size=GRID_SIZE)
 if __name__ == "__main__":
     main()
         
