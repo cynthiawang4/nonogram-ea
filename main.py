@@ -511,7 +511,7 @@ def main():
     offspring_size = 50  # lambda
     max_generations = 10000
     tournament_size = 3
-    mutation_rate = random.uniform(0.035, 0.05)
+    mutation_rate = random.uniform(0.1, 0.2)
 
     # Generate a random nonogram to be the target solution
     solution, row_clues, col_clues = generate_nonogram(GRID_SIZE)
@@ -589,6 +589,8 @@ def main():
         if current_best_fitness < best_fitness:
             best_fitness = current_best_fitness
             best_individual = population[current_best_index].copy()
+
+        # Print current best indicidual
         print("—" * 40)
         print("CURRENT BEST INDIVIDUAL")
         visualize(row_clues, col_clues, individual=best_individual, grid_size=GRID_SIZE)
